@@ -1,0 +1,17 @@
+name: Rename file to index.html
+on: push
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mv "8552B6AD-BE39-4F16-A8C3-76B7A0CBCCA8-index.html" index.html
+          rm .github/workflows/rename.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Rename file to index.html"
+          git push
